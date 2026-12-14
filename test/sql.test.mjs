@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const f = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 let db = new PGlite();
 process.on('uncaughtException', e => { console.log('ERRO:', String(e.message).slice(0, 300)); process.exit(2); });
-const ARQUIVOS = ['demo/shim.sql', 'supabase/migrations/0001_patas_doadoras.sql', 'supabase/migrations/0002_bancos_e_rotina.sql', 'supabase/migrations/0002_bancos_e_rotina.sql', 'demo/demo_funcs.sql', 'demo/seed.sql']; // a 0002 roda duas vezes para provar que pode repetir
+const ARQUIVOS = ['demo/shim.sql', 'supabase/migrations/0001_patas_doadoras.sql', 'supabase/migrations/0002_bancos_e_rotina.sql', 'supabase/migrations/0002_bancos_e_rotina.sql', 'supabase/migrations/0003_login_com_senha.sql', 'demo/demo_funcs.sql', 'demo/seed.sql']; // a 0002 roda duas vezes para provar que pode repetir
 for (const p of ARQUIVOS) await db.exec(f(p));
 
 const U = { ana: 'a0000000-0000-4000-8000-000000000001', carlos: 'a0000000-0000-4000-8000-000000000002', juliana: 'a0000000-0000-4000-8000-000000000003',
@@ -188,16 +188,19 @@ ok(String(nid2).includes('Já existe'), 'CNPJ já usado por outra clínica é bl
 await db.exec("insert into auth.users(id,email) values ('a0000000-0000-4000-8000-0000000000aa','dono@novavet.com')");
 await call(U.admin, 'admin_clinica_cadastrar', { email: 'Dono@NovaVet.com', razao_social: 'Nova Vet Ltda', fantasia: 'Nova Vet', cnpj: '45.723.174/0001-10', telefone: '(51) 3000-0000', cidade: 'Canoas', bairro: 'Centro', rt_nome: 'Dra. A', rt_crmv: 'CRMV-RS 1', lat: -29.9, lng: -51.18 });
 const pf = await call('a0000000-0000-4000-8000-0000000000aa', 'perfil_atual');
-ok(pf?.papel === 'clinica' && pf.clinica.status === 'VERIFIED', 'clínica cadastrada pela curadoria é vinculada no primeiro login pelo e-mail');
+ok(pf?.papel === 'clinica' && pf.clinica.status === 'PENDING_VERIFICATION', 'clínica cadastrada pela curadoria é ligada à conta, mas volta para análise');
+await fail('a0000000-0000-4000-8000-0000000000aa', 'radar_buscar', { especie: 'CAO' }, 'ainda não verificada');
+await call(U.admin, 'admin_clinica_status', { id: pf.clinica.id, status: 'VERIFIED' });
+ok((await call('a0000000-0000-4000-8000-0000000000aa', 'perfil_atual')).clinica.status === 'VERIFIED', 'depois da confirmação da curadoria, o acesso abre e não volta para análise');
 // novo tutor
 await db.exec("insert into auth.users(id,email) values ('a0000000-0000-4000-8000-0000000000bb','novo@tutor.com')");
 ok((await call('a0000000-0000-4000-8000-0000000000bb', 'perfil_atual')) === null, 'login sem cadastro retorna vazio (front mostra o cadastro)');
 await fail('a0000000-0000-4000-8000-0000000000bb', 'tutor_registrar', { nome: 'Novo', telefone: '51999990000', cidade: 'Canoas', bairro: 'X', lat: 1, lng: 1 }, 'consentimento');
 const nt2 = await call('a0000000-0000-4000-8000-0000000000bb', 'tutor_registrar', { nome: 'Novo', telefone: '51999990000', cidade: 'Canoas', bairro: 'X', lat: -29.9, lng: -51.1, consentimento: true });
 ok(nt2.papel === 'tutor', 'tutor se cadastra com consentimento LGPD');
-// admin por e-mail
+// administrador nunca é criado pelo e-mail digitado
 await db.exec("update config set valor='[\"chefe@patas.com\"]' where chave='admin_emails'; insert into auth.users(id,email) values ('a0000000-0000-4000-8000-0000000000cc','Chefe@Patas.com')");
-ok((await call('a0000000-0000-4000-8000-0000000000cc', 'perfil_atual'))?.papel === 'admin', 'e-mail listado em admin_emails vira administrador');
+ok((await call('a0000000-0000-4000-8000-0000000000cc', 'perfil_atual')) === null, 'criar conta com e-mail de administrador não dá acesso de administrador');
 const ap = await call(U.admin, 'admin_painel');
 ok(ap.auditoria.length > 5 && ap.rotinas.length > 0 && ap.config.quarentena_dias === 90, 'painel admin traz auditoria, rotinas e parâmetros');
 await fail(U.carlos, 'admin_config_salvar', { chave: 'quarentena_dias', valor: 1 }, 'Ação não permitida');
