@@ -24,7 +24,7 @@ function FormConta({ criar, rotulo }) {
 }
 
 const TEXTOS = {
-  tutor: ['Vamos cadastrar seu pet', 'Primeiro, crie a sua conta. Os chamados aparecem aqui no site, junto dos seus pets.', 'Continuar'],
+  tutor: ['Vamos cadastrar seu pet', 'Primeiro, crie a sua conta. Os chamados aparecem aqui no site e, se você quiser, também no seu WhatsApp.', 'Continuar'],
   clinica: ['Peça acesso para a sua clínica', 'Crie a conta com o e-mail da clínica. A curadoria confere os dados e libera o acesso.', 'Continuar'],
   entrar: ['Entrar', 'Tutores, clínicas e curadoria entram por aqui.', 'Entrar'],
 };

@@ -31,13 +31,13 @@ with sync_playwright() as p:
     pg.click('.resultado a'); pg.wait_for_selector('text=Vamos cadastrar seu pet'); foto('2-email')
     pg.fill('#email', 'nova@exemplo.com'); pg.keyboard.press('Enter')
     pg.wait_for_selector('text=Como a clínica fala com você?'); foto('3-dados')
-    pg.fill('#tn', 'Nova Tutora'); pg.fill('#tt', '51999990000'); pg.fill('#tb', 'Petrópolis'); pg.check('#tl')
+    pg.fill('#tn', 'Nova Tutora'); pg.fill('#tt', '51999990000'); pg.fill('#tb', 'Petrópolis'); pg.check('#tw'); pg.check('#tl')
     pg.click('text=Continuar para o pet'); pg.wait_for_selector('text=Conte sobre o seu pet')
     assert pg.is_checked('#c1') and pg.is_checked('#c2') and pg.is_checked('#c4'), 'respostas do teste não chegaram ao cadastro'
     pg.wait_for_selector('.pv'); foto('4-pet')
     pg.fill('#pn', 'Bidu'); pg.fill('#pd', f'{date.today().year - 4}-01-10'); pg.fill('#pp', '31')
     pg.wait_for_selector('text=Bidu entra direto na reserva'); pg.click('button:has-text("Cadastrar pet")')
-    pg.wait_for_selector('h3:has-text("Bidu")'); foto('5-meus-pets'); print('cadastro ok')
+    pg.wait_for_selector('h3:has-text("Bidu")'); assert pg.is_checked('#zap'); foto('5-meus-pets'); print('cadastro ok')
 
     como(ANA, 'h3:has-text("Thor")'); foto('5-tutora-ana')
 
@@ -52,7 +52,9 @@ with sync_playwright() as p:
     pg.wait_for_selector('text=Doação registrada'); print('doação ok')
     pg.click('.tabs >> text=Buscar doadores'); pg.click('form >> text=Buscar doadores')
     pg.locator('table input[type=checkbox]').first.check(); pg.fill('#cs', 'Cão atropelado, precisa de sangue total.'); foto('8-clinica-busca')
-    pg.click('text=Chamar 1 tutor'); pg.wait_for_selector('text=Aguardando tutor'); print('chamado ok')
+    pg.click('text=Chamar 1 tutor'); pg.wait_for_selector('text=Aguardando tutor')
+    zap = pg.locator('a:has-text("Chamar no WhatsApp")').first.get_attribute('href'); assert 'wa.me/55' in zap and '%2Fc%2F' in zap, zap
+    foto('8-clinica-whatsapp'); print('chamado ok')
 
     pg.click('.tabs >> text=Buscar doadores'); pg.select_option('#rq', 'marcada'); pg.click('form >> text=Buscar doadores')
     pg.locator('table input[type=checkbox]').first.check(); pg.select_option('#cm', 'ESTOQUE')

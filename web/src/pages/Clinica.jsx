@@ -23,7 +23,7 @@ function Radar({ equipe, banco, aoCriar }) {
     const vet = equipe.find(v => v.crmv === ch.vet_crmv);
     try {
       const r = await api.rpc('chamado_criar', { ...ch, vet_nome: vet?.nome, necessarios: Number(ch.necessarios), codigos: sel, agendado_para: ch.urgencia === 'AGENDADA' && ch.agendado_para ? new Date(ch.agendado_para).toISOString() : null });
-      toast(`Chamado #${r.numero} enviado para ${r.convites} ${r.convites === 1 ? 'tutor' : 'tutores'}.`); setRes(null); setSel([]); setCh({ ...ch, resumo: '' }); aoCriar();
+      toast(`Chamado #${r.numero} criado. Agora avise ${r.convites === 1 ? 'o tutor' : 'os tutores'} pelo WhatsApp.`); setRes(null); setSel([]); setCh({ ...ch, resumo: '' }); aoCriar();
     } catch (err) { toast(err.message, true); } finally { setOcupado(false); }
   }
   return (
@@ -43,7 +43,7 @@ function Radar({ equipe, banco, aoCriar }) {
       {res && (res.length ? (
         <form className="card sec" onSubmit={disparar}>
           <h3>{res.length} {res.length === 1 ? 'doador disponível' : 'doadores disponíveis'}</h3>
-          <p className="sm mut">Selecione até {MAX}. O contato do tutor aparece depois que ele aceitar.</p>
+          <p className="sm mut">Selecione até {MAX}. Depois de chamar, você avisa pelo WhatsApp quem autorizou.</p>
           <div className="scroll"><table className="stack"><thead><tr><th></th><th>Código</th><th>Raça</th><th>Idade</th><th className="n">Peso</th><th>Tipagem</th><th>Local</th><th className="n">Distância</th><th>Leva o pet</th></tr></thead><tbody>
             {res.map(r => <tr key={r.codigo} className={sel.includes(r.codigo) ? 'sel' : undefined}>
               <td data-l="Selecionar"><input type="checkbox" aria-label={`Selecionar ${r.codigo}`} checked={sel.includes(r.codigo)} onChange={() => alternar(r.codigo)} /></td>
@@ -68,9 +68,10 @@ function Radar({ equipe, banco, aoCriar }) {
 }
 
 function Convite({ cv, ch, clinica, rodar, ocupado }) {
-  const [ht, setHt] = useState(''); const [tip, setTip] = useState(''); const [inf, setInf] = useState(false); const [fis, setFis] = useState(true); const [abrir, setAbrir] = useState(false);
-  const ct = cv.contato;
+  const [ht, setHt] = useState(''); const [tip, setTip] = useState(''); const [inf, setInf] = useState(false); const [fis, setFis] = useState(true); const [abrir, setAbrir] = useState(false); const [avisou, setAvisou] = useState(false);
+  const ct = cv.contato; const cz = cv.convidar;
   const msg = ct ? `Olá ${ct.tutor}, aqui é da ${clinica.fantasia}. Obrigado por aceitar o chamado para ${ct.pet}! Combinamos a chegada?` : '';
+  const convite = cz ? `Olá! Aqui é da ${clinica.fantasia}, pelo Patas Doadoras. ${ch.urgencia === 'AGENDADA' ? `Temos uma coleta marcada para ${fmt(ch.agendado_para)}, e ${cz.pet} pode doar.` : `Temos um paciente precisando de sangue agora, e ${cz.pet} pode ajudar.`} Você consegue vir? Responda por este link até ${fmt(cv.expira_em)}: ${window.location.origin}/c/${cz.token}` : '';
   const tipagens = TIPAGENS[cv.especie].slice(1);
   const triar = async e => {
     e.preventDefault();
@@ -85,6 +86,8 @@ function Convite({ cv, ch, clinica, rodar, ocupado }) {
         {cv.status === 'ACCEPTED' && <span className="sm">chega em <Contagem ate={cv.prazo_chegada} /></span>}</div>
       {ct ? <p className="contact" style={{ margin: '8px 0' }}><b>{ct.tutor}</b>, {ct.telefone}. Pet: {ct.pet} ({ct.raca}). <a href={linkWhats(ct.telefone, msg)} target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
         : null}
+      {cz && <div className="row" style={{ margin: '8px 0' }}><a className={avisou ? 'btn' : 'btn pri'} href={linkWhats(cz.telefone, convite)} target="_blank" rel="noopener" onClick={() => setAvisou(true)}>{avisou ? 'Abrir o WhatsApp de novo' : 'Chamar no WhatsApp'}</a><span className="sm mut">{cz.telefone}</span></div>}
+      {cv.status === 'PENDING_TUTOR' && !cz && <p className="sm mut" style={{ margin: '8px 0' }}>Este tutor não liberou o WhatsApp. O chamado aparece para ele aqui no site.</p>}
       {cv.triagem && <p className="sm mut">Triagem: hematócrito {cv.triagem.ht}%, {tipo(cv.triagem.tipagem)}</p>}
       <div className="row">
         {cv.status === 'ACCEPTED' && <><button className="pri" disabled={ocupado} onClick={() => rodar(() => api.rpc('convite_chegou', { id: cv.id }), 'Chegada registrada.')}>Chegou</button><button disabled={ocupado} onClick={() => rodar(() => api.rpc('convite_nao_compareceu', { id: cv.id }), 'Não comparecimento registrado.')}>Não veio</button></>}

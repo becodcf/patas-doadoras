@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
 import { Rosto } from '../components/arte.jsx';
+import { useAuth } from '../lib/auth.jsx';
 import { Campo, Carregando, Check, Contagem, Erro, Passos, Selo, useAcao, usePainel, useToast } from '../components/ui.jsx';
 import { CONV_ST, ESPECIE, PET_ST, TIPAGENS, URGENCIA, fmt, fmtData, kg, limparTeste, pegarTeste, tipo, ymd } from '../lib/util';
 
@@ -82,6 +83,17 @@ function CartaoPet({ pet, rodar, ocupado }) {
   );
 }
 
+function AutorizarWhats() {
+  const { perfil, atualizar } = useAuth(); const [rodar, ocupado] = useAcao(atualizar); const sim = !!perfil?.tutor?.whatsapp_em;
+  return (
+    <div className="card" style={{ marginTop: 14 }}>
+      <label className="ck" style={{ margin: 0 }}><input id="zap" type="checkbox" disabled={ocupado} checked={sim} onChange={() => rodar(() => api.rpc('tutor_whatsapp', { aceita: !sim }), sim ? 'Pronto. Seu número fica escondido até você aceitar um chamado.' : 'Pronto. A clínica pode chamar você no WhatsApp.')} />
+        <span>Clínicas verificadas podem me chamar no WhatsApp quando meu pet puder ajudar</span></label>
+      <p className="sm mut" style={{ margin: '4px 0 0 32px' }}>{sim ? 'Só a clínica que escolher seu pet para um chamado vê o seu número.' : 'Desligado: os chamados aparecem só aqui no site. Ligue para não perder uma emergência.'}</p>
+    </div>
+  );
+}
+
 export default function Tutor() {
   const { dados: d, erro, recarregar } = usePainel(() => api.rpc('tutor_painel'));
   const [rodar, ocupado] = useAcao(recarregar); const [novo, setNovo] = useState(false);
@@ -111,6 +123,8 @@ export default function Tutor() {
         {novo && <div style={{ marginTop: 14 }}><FormPet aoSalvar={() => { setNovo(false); recarregar(); }} aoCancelar={() => setNovo(false)} /></div>}
         <div className="grid g2" style={{ marginTop: 14 }}>{d.pets.map(p => <CartaoPet key={p.id} pet={p} rodar={rodar} ocupado={ocupado} />)}</div>
       </section>
+
+      <AutorizarWhats />
 
       {d.notificacoes.length > 0 && <section className="sec" aria-labelledby="not">
         <h2 id="not">Avisos</h2>

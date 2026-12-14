@@ -54,3 +54,5 @@ insert into auditoria(quando, ator, acao, detalhe) values
 -- o VetSul também é banco de sangue; o Fred só atende emergências
 update clinicas set tipos = '{BANCO,HOSPITAL}' where id = 'c0000000-0000-4000-8000-000000000001';
 update pets set aceita_rotina = false where id = 'b0000000-0000-4000-8000-000000000008';
+-- Ana e Carlos deixam a clínica chamar pelo WhatsApp; a Juliana não
+update tutores set whatsapp_em = consentimento_em where id in ('a0000000-0000-4000-8000-000000000001', 'a0000000-0000-4000-8000-000000000002');

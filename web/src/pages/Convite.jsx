@@ -33,7 +33,7 @@ export default function Convite() {
         {aberto && <>
           <p style={{ margin: 0 }}>Tempo para responder<span className="prazo"><Contagem ate={c.expira_em} /></span></p>
           <div className="decisao"><button className="pri g" disabled={ocupado} onClick={aceitar}>Posso ir</button><button className="g" disabled={ocupado} onClick={recusar}>{c.urgencia === 'AGENDADA' ? 'Não posso nesse dia' : 'Não posso agora'}</button></div>
-          <p className="sm mut">Se você aceitar, só esta clínica vê seu nome e WhatsApp. A coleta só acontece depois do exame veterinário.</p>
+          <p className="sm mut">Se você aceitar, esta clínica recebe seu nome e seu WhatsApp. A coleta só acontece depois do exame veterinário.</p>
         </>}
         {c.status === 'STANDBY' && <p className="pv warn">Você está na lista de espera: a clínica já tem doadores suficientes por enquanto. Se alguém desistir, você será avisado.</p>}
         {c.status === 'ACCEPTED' && <>

@@ -9,7 +9,7 @@ const cidades = Object.keys(CIDADES);
 const val = e => e.target.value;
 
 function FormTutor({ aoFim }) {
-  const [f, setF] = useState({ nome: '', telefone: '', cidade: 'Porto Alegre', bairro: '', consentimento: false });
+  const [f, setF] = useState({ nome: '', telefone: '', cidade: 'Porto Alegre', bairro: '', aceita_whatsapp: false, consentimento: false });
   const [ocupado, setOcupado] = useState(false); const toast = useToast();
   const set = k => e => setF({ ...f, [k]: e.target.type === 'checkbox' ? e.target.checked : val(e) });
   async function enviar(e) {
@@ -21,11 +21,12 @@ function FormTutor({ aoFim }) {
     <form onSubmit={enviar}>
       <div className="f">
         <Campo id="tn" rotulo="Nome completo"><input id="tn" name="name" autoComplete="name" required value={f.nome} onChange={set('nome')} /></Campo>
-        <Campo id="tt" rotulo="WhatsApp com DDD" dica="Só aparece para a clínica cujo chamado você aceitar."><input id="tt" name="tel" type="tel" autoComplete="tel-national" required placeholder="(51) 99999-0000…" value={f.telefone} onChange={set('telefone')} /></Campo>
+        <Campo id="tt" rotulo="WhatsApp com DDD" dica="É por ele que a clínica combina a chegada com você."><input id="tt" name="tel" type="tel" autoComplete="tel-national" required placeholder="(51) 99999-0000…" value={f.telefone} onChange={set('telefone')} /></Campo>
         <Campo id="tc" rotulo="Cidade"><select id="tc" value={f.cidade} onChange={set('cidade')}>{cidades.map(c => <option key={c}>{c}</option>)}</select></Campo>
         <Campo id="tb" rotulo="Bairro" dica="Serve para calcular a distância até a clínica."><input id="tb" required value={f.bairro} onChange={set('bairro')} /></Campo>
         <div className="w">
-          <Check id="tl" required checked={f.consentimento} onChange={set('consentimento')}>Autorizo que os dados do meu pet apareçam de forma anônima para clínicas verificadas e que meu nome e WhatsApp sejam liberados somente à clínica cujo chamado eu aceitar (LGPD).</Check>
+          <Check id="tw" checked={f.aceita_whatsapp} onChange={set('aceita_whatsapp')}>Aceito que clínicas verificadas me chamem pelo WhatsApp quando meu pet puder ajudar. Elas veem meu número antes de eu responder. Opcional, e dá para mudar depois.</Check>
+          <Check id="tl" required checked={f.consentimento} onChange={set('consentimento')}>Autorizo que os dados do meu pet apareçam de forma anônima para clínicas verificadas e que meu nome e WhatsApp sejam liberados à clínica cujo chamado eu aceitar (LGPD).</Check>
         </div>
         <div className="w"><button className="pri g" disabled={ocupado}>{ocupado ? 'Salvando…' : 'Continuar para o pet'}</button></div>
       </div>
@@ -78,7 +79,7 @@ export default function Cadastro() {
     <div className="estreito">
       {tutor && <Passos atual={2} />}
       <h1>{tutor ? 'Como a clínica fala com você?' : 'Dados da clínica'}</h1>
-      <p className="mut" style={{ marginBottom: 24 }}>{tutor ? 'Seu contato fica escondido até você aceitar um chamado.' : 'A curadoria confere os dados antes de liberar a busca de doadores.'}</p>
+      <p className="mut" style={{ marginBottom: 24 }}>{tutor ? 'Você escolhe se a clínica pode chamar no WhatsApp ou só falar com você depois do seu sim.' : 'A curadoria confere os dados antes de liberar a busca de doadores.'}</p>
       {tutor ? <FormTutor aoFim={fim} /> : <FormClinica aoFim={fim} />}
       <p className="sm" style={{ marginTop: 28 }}>{tutor ? 'É de uma clínica, hospital ou banco de sangue?' : 'Quer cadastrar um pet?'} <button className="txt" onClick={() => trocar(tutor ? 'clinica' : 'tutor')}>{tutor ? 'Pedir acesso para a clínica' : 'Ir para o cadastro de tutor'}</button></p>
     </div>

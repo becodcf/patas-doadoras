@@ -25,7 +25,7 @@ function Cabecalho() {
         <Link className="brand" to="/" translate="no"><Logo />Patas Doadoras</Link>
         <nav aria-label="Principal">
           {perfil && <NavLink to={casa(perfil.papel)} className={({ isActive }) => (isActive ? 'on' : '')}>{{ tutor: 'Meus pets', clinica: 'Minha clínica', admin: 'Curadoria' }[perfil.papel]}</NavLink>}
-          {user && !perfil && <Link to="/cadastro">Completar cadastro</Link>}
+          {user && !perfil && <Link to="/cadastro">Cadastro</Link>}
           {user ? <button onClick={async () => { await sair(); nav('/'); }}>Sair</button>
             : <><Link to="/entrar">Entrar</Link><Link className="cta so-largo" to="/entrar?novo=tutor">Cadastrar meu pet</Link></>}
         </nav>

@@ -11,7 +11,7 @@ Build estático: `npm run build:demo` (pasta `dist`, ~17 MB) pode ser hospedado 
 
 ## Rodar de verdade (Supabase)
 1. **Projeto:** crie em supabase.com (região São Paulo, se houver). Deixe a Data API ligada.
-2. **Banco:** no SQL Editor, rode em ordem os arquivos de `supabase/migrations` em um projeto vazio: `0001`, `0002` e `0003`.
+2. **Banco:** no SQL Editor, rode em ordem os arquivos de `supabase/migrations` em um projeto vazio: `0001`, `0002`, `0003` e `0004`.
 3. **Login:** em Authentication > Sign In / Providers > Email, deixe "Confirm email" **desligado** e o tamanho mínimo da senha em 8. O projeto não envia e-mails.
 4. **Chaves:** a URL e a chave publishable (pública por natureza) ficam em `web/.env.production`, usado na publicação. Para rodar no seu computador, crie `web/.env.local` (modelo em `web/.env.example`). Nunca use a chave `secret` nem a `service_role`.
 5. **Abrir:** `npm --prefix web run dev -- --port 5174`.
@@ -19,7 +19,7 @@ Build estático: `npm run build:demo` (pasta `dist`, ~17 MB) pode ser hospedado 
 
 ### O que muda sem envio de e-mails
 - A conta é por e-mail e senha, e ninguém confirma se o e-mail é da pessoa. Por isso, o e-mail sozinho nunca dá acesso de administrador, e toda clínica precisa ser aprovada pela curadoria.
-- Chamados e avisos aparecem só dentro do site. O tutor precisa abrir a página para ver.
+- O chamado aparece no site, e a clínica avisa pelo WhatsApp os tutores que autorizaram (ela aperta o botão e envia; nada sai sozinho).
 - Quem esquecer a senha precisa falar com a equipe. Não há recuperação automática.
 
 ### Publicar (Cloudflare, ligada ao GitHub)
@@ -35,4 +35,4 @@ Em Workers & Pages, crie uma aplicação importando este repositório. A cada `g
 Atenção: no plano grátis o Supabase pausa projetos após 7 dias sem atividade. Confira o painel antes de apresentar.
 
 ## Testes das regras
-`npm install` e `npm test` na raiz (103 verificações do SQL). Fluxo completo no navegador: `python test/e2e-demo.py` (instruções no arquivo).
+`npm install` e `npm test` na raiz (110 verificações do SQL). Fluxo completo no navegador: `python test/e2e-demo.py` (instruções no arquivo).

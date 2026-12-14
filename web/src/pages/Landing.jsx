@@ -114,7 +114,7 @@ export default function Landing() {
       <section className="wrap faq" aria-labelledby="faq" style={{ paddingBottom: 'clamp(56px,8vw,104px)' }}>
         <h2 id="faq">Antes de cadastrar</h2>
         <div>
-          <details><summary>Quem vê meu telefone?</summary><p>Só a clínica cujo chamado você aceitar. Até lá, seu nome e seu WhatsApp ficam escondidos.</p></details>
+          <details><summary>Quem vê meu telefone?</summary><p>Você escolhe. Se autorizar, a clínica verificada que chamar o seu pet vê o seu número e manda mensagem no WhatsApp. Se não, ele fica escondido até você aceitar um chamado.</p></details>
           <details><summary>Posso recusar um chamado?</summary><p>Pode, sempre. Seu pet continua na reserva para outros chamados, e você pode pausar o cadastro quando quiser.</p></details>
           <details><summary>Em que situações podem me chamar?</summary><p>Em emergências perto de você e em doações com data marcada, para cirurgias, tratamentos ou para o estoque de um banco de sangue. Se preferir, receba só as emergências.</p></details>
           <details><summary>Meu pet ganha algo por doar?</summary><p>A doação é voluntária e não é paga. Alguns lugares oferecem cuidados ao doador, como exames ou banho. Isso varia: pergunte a quem chamou.</p></details>
