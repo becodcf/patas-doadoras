@@ -1,0 +1,16 @@
+# dependências e arquivos gerados
+node_modules/
+dist/
+publicar/
+.wrangler/
+__pycache__/
+
+# chaves e configurações de cada computador
+.env.local
+.env.*.local
+.dev.vars
+
+# sistema e editores
+.DS_Store
+Thumbs.db
+*.log
