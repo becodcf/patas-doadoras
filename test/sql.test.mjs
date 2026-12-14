@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 const f = p => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
 let db = new PGlite();
 process.on('uncaughtException', e => { console.log('ERRO:', String(e.message).slice(0, 300)); process.exit(2); });
-const ARQUIVOS = ['demo/shim.sql', 'supabase/migrations/0001_patas_doadoras.sql', 'supabase/migrations/0002_bancos_e_rotina.sql', 'supabase/migrations/0002_bancos_e_rotina.sql', 'supabase/migrations/0003_login_com_senha.sql', 'demo/demo_funcs.sql', 'demo/seed.sql']; // a 0002 roda duas vezes para provar que pode repetir
+const ARQUIVOS = ['demo/shim.sql', 'supabase/migrations/0001_patas_doadoras.sql', 'supabase/migrations/0002_bancos_e_rotina.sql', 'supabase/migrations/0002_bancos_e_rotina.sql', 'supabase/migrations/0003_login_com_senha.sql', 'supabase/migrations/0004_convite_whatsapp.sql', 'demo/demo_funcs.sql', 'demo/seed.sql']; // a 0002 roda duas vezes para provar que pode repetir
 for (const p of ARQUIVOS) await db.exec(f(p));
 
 const U = { ana: 'a0000000-0000-4000-8000-000000000001', carlos: 'a0000000-0000-4000-8000-000000000002', juliana: 'a0000000-0000-4000-8000-000000000003',
@@ -33,9 +33,10 @@ const sp = await call(null, 'stats_publicas'); ok(sp.disponiveis >= 1 && sp.clin
 console.log('\n# UC07 resposta por link (sem login) e privacidade');
 let v = await call(null, 'convite_ver', { token: 'demobruce-critico' });
 ok(v.status === 'PENDING_TUTOR' && v.clinica.telefone === null, 'link mostra o chamado e não vaza telefone da clínica antes do aceite');
+await call(U.carlos, 'tutor_whatsapp', { aceita: false }); // sem autorização, vale o sigilo total até o aceite
 let cp = await call(U.vetsul, 'clinica_painel');
 ok(cp.chamados[0].convites[0].contato === null, 'clínica não vê contato do tutor antes do aceite');
-ok(!JSON.stringify(cp).includes('Carlos') && !JSON.stringify(cp).includes('99555'), 'nada do tutor trafega no painel da clínica');
+ok(!JSON.stringify(cp).includes('Carlos') && !JSON.stringify(cp).includes('99555'), 'sem autorização, nada do tutor trafega no painel da clínica');
 v = await call(null, 'convite_aceitar', { token: 'demobruce-critico' });
 ok(v.status === 'ACCEPTED' && v.prazo_chegada, 'aceite efetivado com prazo de chegada');
 ok(await status('Bruce') === 'RESERVED', 'pet fica Reservado');
@@ -236,6 +237,22 @@ await fail(U.admin, 'admin_clinica_cadastrar', { ...nova, tipos: ['LOJA'] }, 'cl
 await fail(U.admin, 'admin_clinica_cadastrar', { ...nova, tipos: [] }, 'clínica, hospital ou banco');
 await call(U.admin, 'admin_clinica_cadastrar', { ...nova, tipos: ['HOSPITAL', 'BANCO'] });
 ok((await q("select tipos from clinicas where fantasia = 'HV'"))[0].tipos.length === 2, 'parceiro pode ser hospital e banco ao mesmo tempo');
+
+console.log('\n# Convite pelo WhatsApp (banco novo)');
+db = new PGlite(); for (const p of ARQUIVOS) await db.exec(f(p));
+const bruce = async () => (await call(U.vetsul, 'clinica_painel')).chamados.flatMap(c => c.convites).find(c => c.codigo === 'D-7K2Q9B');
+let z = await bruce();
+ok(z.convidar?.telefone === '(51) 99555-0102' && z.convidar.token === 'demobruce-critico' && !z.contato, 'tutor autorizou: a clínica que chamou vê telefone e link antes do aceite');
+ok(!JSON.stringify(await call(U.vetsul, 'radar_buscar', { especie: 'CAO' })).includes('99555'), 'a busca continua sem telefone');
+await call(U.carlos, 'tutor_whatsapp', { aceita: false });
+ok(!JSON.stringify(await bruce()).includes('99555') && !(await bruce()).convidar, 'tutor desligou: telefone some do convite sem resposta');
+await fail(U.vetsul, 'tutor_whatsapp', { aceita: true }, 'Ação não permitida');
+await fail(U.carlos, 'tutor_whatsapp', {}, 'Escolha inválida');
+await call(U.carlos, 'tutor_whatsapp', { aceita: true });
+await call(null, 'convite_recusar', { token: 'demobruce-critico' });
+ok(!(await bruce()).convidar, 'depois da recusa, o telefone volta a ficar escondido');
+const reg = async (id, extra) => { await db.query('insert into auth.users(id,email) values ($1,$2)', [id, id + '@x.com']); return (await call(id, 'tutor_registrar', { nome: 'N', telefone: '51999990000', cidade: 'Canoas', bairro: 'X', lat: -29.9, lng: -51.1, consentimento: true, ...extra })).tutor.whatsapp_em; };
+ok(!(await reg('a0000000-0000-4000-8000-0000000000d1', {})) && !!(await reg('a0000000-0000-4000-8000-0000000000d2', { aceita_whatsapp: true })), 'cadastro só registra a autorização de quem marcou');
 
 console.log(`\n${total - fails}/${total} verificações passaram`);
 process.exit(fails ? 1 : 0);

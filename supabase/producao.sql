@@ -1,4 +1,4 @@
--- Rode no SQL Editor do Supabase DEPOIS das migrações 0001, 0002 e 0003.
+-- Rode no SQL Editor do Supabase DEPOIS das migrações 0001 a 0004.
 -- 1) Administrador: crie a sua conta no site (não preencha o cadastro de tutor), troque o e-mail abaixo e rode.
 --    Se a resposta for "0 rows", a conta ainda não existe ou já tem outro papel.
 insert into perfis(id, papel, nome, email)

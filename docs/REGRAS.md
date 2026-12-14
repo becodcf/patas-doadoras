@@ -20,6 +20,8 @@ Peso mínimo do cão varia entre as fontes: Palou (Alemanha) 20 kg, Pet Blood Ba
 - **UC05** Radar anônimo (código temporário, bairro, km arredondado, raça, idade, peso, tipagem).
 - **UC06** Chamado: até 5 convites, urgência crítica/urgente/agendada, veterinário da equipe responsável.
   Coleta agendada só chega a quem aceita doações marcadas. Só banco de sangue chama para repor estoque, sempre com data.
+- **UC06, aviso no WhatsApp:** quem autoriza (`tutores.whatsapp_em`, opcional e reversível) tem o telefone e o link do convite mostrados à clínica que o chamou, só enquanto o convite aguarda resposta. A clínica aperta o botão wa.me e envia. Quem não autoriza segue com o contato escondido até o aceite.
+  O link responde sem login: a clínica que o recebe também poderia responder por ele. Por isso ele só vai para clínica verificada.
 - **UC07** Tutor responde pelo link `/c/<token>` sem login. Aceite libera nome e WhatsApp só à clínica; botão wa.me.
   Aceite atômico; excedente vai para lista de espera e é promovido se alguém desistir.
 - **UC08** Chegada → triagem (Ht, tipagem, exame, teste infeccioso) → coleta. Só doação concluída gera descanso de 90 dias.
