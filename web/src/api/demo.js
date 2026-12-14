@@ -4,10 +4,11 @@ import shim from '@db/demo/shim.sql?raw';
 import migracao from '@db/supabase/migrations/0001_patas_doadoras.sql?raw';
 import bancos from '@db/supabase/migrations/0002_bancos_e_rotina.sql?raw';
 import login from '@db/supabase/migrations/0003_login_com_senha.sql?raw';
+import whatsapp from '@db/supabase/migrations/0004_convite_whatsapp.sql?raw';
 import funcoes from '@db/demo/demo_funcs.sql?raw';
 import seed from '@db/demo/seed.sql?raw';
 
-const BANCO = 'patas-demo-v4', CHAVE = 'patas-demo-usuario';
+const BANCO = 'patas-demo-v5', CHAVE = 'patas-demo-usuario';
 let uid = localStorage.getItem(CHAVE) || null;
 const ouvintes = new Set();
 let pronto;
@@ -17,7 +18,7 @@ function banco() {
     const d = new PGlite('idb://' + BANCO);
     await d.waitReady;
     const r = await d.query("select to_regclass('public.config') as t");
-    if (!r.rows[0].t) for (const sql of [shim, migracao, bancos, login, funcoes, seed]) await d.exec(sql);
+    if (!r.rows[0].t) await d.transaction(async tx => { for (const sql of [shim, migracao, bancos, login, whatsapp, funcoes, seed]) await tx.exec(sql); }); // tudo ou nada: recarregar no meio não deixa o banco pela metade
     return d;
   })());
 }
