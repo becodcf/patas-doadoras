@@ -1,6 +1,6 @@
 {
   // Publicação na Cloudflare: só arquivos estáticos. O modo SPA faz os links diretos (ex.: /c/abc) abrirem o site.
-  "name": "patas-doadoras-demo",
+  "name": "patas-doadoras",
   "compatibility_date": "2026-06-01",
   "assets": {
     "directory": "./dist",
