@@ -75,9 +75,8 @@ export default function Landing() {
           <DozeVidas />
           <div>
             <h2 id="impacto">Um doador pode ajudar até 12 vidas por ano</h2>
-            <p>A conta é da Vetex: são até quatro doações em um ano, e o sangue de cada uma pode atender mais de um animal.</p>
-            <p>Hoje falta sangue. Segundo reportagem, o banco da empresa disponibiliza cerca de 90 bolsas por mês. Quando o estoque acaba, a clínica precisa achar um doador em poucas horas.</p>
-            <p className="fonte">Fontes: <a href="https://vetex.vet.br/projeto-pet-doador/" target="_blank" rel="noopener noreferrer">Projeto Pet Doador, da Vetex</a>, e <a href="https://jornaldobras.com.br/noticia/131131/wevets-mobiliza-veterinarios-para-ampliar-rede-de-caes-e-gatos-doadores-de-sangue/amp" target="_blank" rel="noopener noreferrer">reportagem sobre a campanha Patinhas que Salvam</a>.</p>
+            <p>São até quatro doações em um ano, e cada uma pode ajudar até três animais.</p>
+            <p>Mesmo assim, falta sangue. Um banco de sangue veterinário de Porto Alegre disponibiliza cerca de 90 bolsas por mês, menos do que a região precisa. Quando o estoque acaba, a clínica precisa achar um doador em poucas horas.</p>
           </div>
         </div>
       </section>

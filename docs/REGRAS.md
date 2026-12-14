@@ -25,5 +25,10 @@ sem transfusão prévia; vacina e vermifugação em dia; hematócrito mínimo na
 - **UC10** Fim do descanso e das pausas e aposentadoria aos 8 anos, automáticos.
 - Demanda suprida cancela convites excedentes. Toda ação sensível gera auditoria.
 
+## Fontes dos números da página inicial
+O site mostra só os fatos, sem citar empresas. As fontes ficam aqui:
+- Até 4 doações por ano e até 12 vidas: [Projeto Pet Doador](https://vetex.vet.br/projeto-pet-doador/). "Até três animais por doação" é a divisão de 12 por 4.
+- Cerca de 90 bolsas por mês, abaixo da demanda da região: [reportagem de 22/07/2026](https://jornaldobras.com.br/noticia/131131/wevets-mobiliza-veterinarios-para-ampliar-rede-de-caes-e-gatos-doadores-de-sangue/amp). O número é de um banco, não da cidade toda.
+
 ## Fora do MVP
 WhatsApp automático (API paga), upload real de alvará, mapa, pagamento, múltiplos usuários por clínica, validação por veterinário dos parâmetros.
