@@ -35,7 +35,7 @@ export const TiposClinica = ({ valor, aoMudar }) => (
 );
 
 export const Passos = ({ atual }) => (
-  <ol className="passos" aria-label="Etapas do cadastro">{['Seu e-mail', 'Seus dados', 'Seu pet'].map((p, i) => (
+  <ol className="passos" aria-label="Etapas do cadastro">{['Sua conta', 'Seus dados', 'Seu pet'].map((p, i) => (
     <li key={p} className={i + 1 < atual ? 'feito' : undefined} aria-current={i + 1 === atual ? 'step' : undefined}>{p}</li>))}</ol>
 );
 /* abas guardadas no endereço (?aba=), para o link e o botão voltar funcionarem */

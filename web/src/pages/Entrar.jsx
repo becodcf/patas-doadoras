@@ -2,32 +2,31 @@ import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api, isDemo } from '../api';
 import { casa, useAuth } from '../lib/auth.jsx';
-import { Passos, useToast } from '../components/ui.jsx';
+import { Campo, Passos, useToast } from '../components/ui.jsx';
 import { guardarPapel } from '../lib/util';
 
-export function FormEmail({ rotulo = 'Receber link de acesso', onFeito }) {
-  const [email, setEmail] = useState(''); const [ocupado, setOcupado] = useState(false); const [enviado, setEnviado] = useState(false);
+function FormConta({ criar, rotulo }) {
+  const [email, setEmail] = useState(''); const [senha, setSenha] = useState(''); const [ocupado, setOcupado] = useState(false);
   const toast = useToast(); const nav = useNavigate();
   async function enviar(e) {
     e.preventDefault(); setOcupado(true);
-    try { const r = await api.entrar(email.trim()); if (r.imediato) { onFeito?.(); nav('/entrar'); } else setEnviado(true); }
+    try { await (criar && !isDemo ? api.criarConta(email.trim(), senha) : api.entrar(email.trim(), senha)); nav('/entrar'); }
     catch (err) { toast(err.message, true); } finally { setOcupado(false); }
   }
-  if (enviado) return <div className="pv ok"><b>Link enviado para {email}.</b> Abra o e-mail neste aparelho e toque no link para entrar. Se não chegar em alguns minutos, olhe o spam.</div>;
   return (
     <form onSubmit={enviar}>
-      <label htmlFor="email">Seu e-mail</label>
-      <input id="email" name="email" spellCheck={false} type="email" required autoComplete="email" placeholder="voce@exemplo.com…" value={email} onChange={e => setEmail(e.target.value)} />
-      <button className="pri g" disabled={ocupado} style={{ width: '100%', marginTop: 14 }}>{ocupado ? 'Enviando…' : rotulo}</button>
-      <p className="sm mut" style={{ margin: '12px 0 0' }}>{isDemo ? 'Nesta demonstração, qualquer e-mail entra na hora e nada é enviado.' : 'Sem senha: enviamos um link de acesso para o seu e-mail.'}</p>
+      <Campo id="email" rotulo="Seu e-mail"><input id="email" name="email" spellCheck={false} type="email" required autoComplete="username" placeholder="voce@exemplo.com…" value={email} onChange={e => setEmail(e.target.value)} /></Campo>
+      {!isDemo && <div style={{ marginTop: 14 }}><Campo id="senha" rotulo={criar ? 'Crie uma senha' : 'Senha'} dica={criar ? 'Pelo menos 8 caracteres. Anote: ainda não há recuperação por e-mail.' : undefined}><input id="senha" name="password" type="password" required minLength={criar ? 8 : undefined} autoComplete={criar ? 'new-password' : 'current-password'} value={senha} onChange={e => setSenha(e.target.value)} /></Campo></div>}
+      <button className="pri g" disabled={ocupado} style={{ width: '100%', marginTop: 18 }}>{ocupado ? 'Um instante…' : rotulo}</button>
+      {isDemo && <p className="sm mut" style={{ margin: '12px 0 0' }}>Nesta demonstração, qualquer e-mail entra na hora, sem senha.</p>}
     </form>
   );
 }
 
 const TEXTOS = {
-  tutor: ['Vamos cadastrar seu pet', 'Comece pelo seu e-mail. Ele é o seu acesso e o canal onde os chamados chegam.', 'Continuar'],
-  clinica: ['Peça acesso para a sua clínica', 'Informe o e-mail da clínica. Se a equipe já cadastrou vocês, o acesso abre direto.', 'Continuar'],
-  entrar: ['Entrar', 'Tutores, clínicas e curadoria entram por aqui.', 'Receber link de acesso'],
+  tutor: ['Vamos cadastrar seu pet', 'Primeiro, crie a sua conta. Os chamados aparecem aqui no site, junto dos seus pets.', 'Continuar'],
+  clinica: ['Peça acesso para a sua clínica', 'Crie a conta com o e-mail da clínica. A curadoria confere os dados e libera o acesso.', 'Continuar'],
+  entrar: ['Entrar', 'Tutores, clínicas e curadoria entram por aqui.', 'Entrar'],
 };
 
 export default function Entrar() {
@@ -42,8 +41,7 @@ export default function Entrar() {
       {modo === 'tutor' && <Passos atual={1} />}
       <h1>{titulo}</h1>
       <p className="mut" style={{ marginBottom: 24 }}>{texto}</p>
-      {api.erroLink && <div className="pv bad" role="alert" style={{ marginBottom: 20 }}>{api.erroLink}</div>}
-      <FormEmail rotulo={botao} />
+      <FormConta key={modo} criar={modo !== 'entrar'} rotulo={botao} />
       {modo === 'entrar' ? <p className="sm" style={{ marginTop: 28 }}>Primeira vez aqui? <Link to="/entrar?novo=tutor">Cadastre seu pet</Link> ou <Link to="/entrar?novo=clinica">sua clínica</Link>.</p>
         : <p className="sm" style={{ marginTop: 28 }}>Já tem cadastro? <Link to="/entrar">Entrar</Link></p>}
       {isDemo && modo === 'entrar' && (

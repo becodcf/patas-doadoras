@@ -58,7 +58,7 @@ function FormClinica({ aoFim }) {
         <Campo id="cb" rotulo="Bairro"><input id="cb" required value={f.bairro} onChange={set('bairro')} /></Campo>
         <Campo id="crn" rotulo="Responsável técnico"><input id="crn" required value={f.rt_nome} onChange={set('rt_nome')} /></Campo>
         <Campo id="crc" rotulo="CRMV do responsável técnico"><input id="crc" required placeholder="CRMV-RS 0000…" value={f.rt_crmv} onChange={set('rt_crmv')} /></Campo>
-        <Campo id="ca" rotulo="Alvará ou comprovante de regularidade (opcional)" dica="Só o nome do arquivo é registrado. A curadoria pede o documento por e-mail."><input id="ca" type="file" accept=".pdf,.jpg,.png" onChange={e => setF({ ...f, alvara: e.target.files[0]?.name || '' })} /></Campo>
+        <Campo id="ca" rotulo="Alvará ou comprovante de regularidade (opcional)" dica="Só o nome do arquivo é registrado. A curadoria pode pedir o documento depois."><input id="ca" type="file" accept=".pdf,.jpg,.png" onChange={e => setF({ ...f, alvara: e.target.files[0]?.name || '' })} /></Campo>
         <div className="w"><button className="pri g" disabled={ocupado}>{ocupado ? 'Enviando…' : 'Enviar para análise'}</button></div>
       </div>
     </form>

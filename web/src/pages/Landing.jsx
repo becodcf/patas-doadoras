@@ -126,7 +126,7 @@ export default function Landing() {
       <section className="chamada faixa" aria-labelledby="final">
         <div className="wrap">
           <h2 id="final">A próxima emergência pode ser perto de você</h2>
-          <p>O cadastro leva uns 3 minutos e pede só o seu e-mail para começar.</p>
+          <p>O cadastro é grátis e leva uns 3 minutos.</p>
           <Link className="btn claro g" to={destino}>Cadastrar meu pet</Link>
         </div>
       </section>

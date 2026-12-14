@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { Navigate, useLocation } from 'react-router-dom';
-import { api } from '../api';
+import { Link, Navigate, useLocation } from 'react-router-dom';
+import { api, isDemo } from '../api';
 import { Carregando } from '../components/ui.jsx';
 
 const Ctx = createContext(null);
@@ -31,5 +31,5 @@ export function Protegido({ papel, children }) {
   if (!user) return <Navigate to="/entrar" state={{ de: loc.pathname }} replace />;
   if (!perfil) return <Navigate to="/cadastro" replace />;
   if (perfil.papel !== papel) return <Navigate to={casa(perfil.papel)} replace />;
-  return children;
+  return <>{children}{!isDemo && <p className="sm" style={{ marginTop: 48 }}><Link to="/senha">Trocar senha</Link></p>}</>;
 }

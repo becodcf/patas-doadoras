@@ -34,7 +34,7 @@ function NovaClinica({ rodar, ocupado, aoFechar }) {
     e.preventDefault(); if (!cnpjOk(f.cnpj)) return toast('CNPJ inválido.', true);
     if (!f.tipos.length) return toast('Escolha se é clínica, hospital ou banco de sangue.', true);
     const g = await geocodificar(f.cidade, f.bairro);
-    const r = await rodar(() => api.rpc('admin_clinica_cadastrar', { ...f, lat: g.lat, lng: g.lng }), 'Clínica parceira cadastrada. Ela entra com este e-mail.');
+    const r = await rodar(() => api.rpc('admin_clinica_cadastrar', { ...f, lat: g.lat, lng: g.lng }), 'Clínica cadastrada. Peça que ela crie a conta com este e-mail; depois, confirme por telefone e aprove.');
     if (r) aoFechar();
   }
   return (
@@ -64,7 +64,7 @@ function LinhaClinica({ c, rodar, ocupado }) {
   return (
     <article className="card">
       <div className="row sp"><h3 style={{ margin: 0 }}>{c.fantasia}</h3><Selo st={c.status} mapa={CLI_ST} /></div>
-      <p className="sm mut" style={{ margin: '6px 0 12px' }}>{nomeTipos(c.tipos)}<br />{c.razao_social}, CNPJ {c.cnpj}<br />{c.bairro}, {c.cidade}<br />Responsável técnico: {c.rt_nome} ({c.rt_crmv})<br />{c.email}{c.justificativa && <><br />Motivo: {c.justificativa}</>}</p>
+      <p className="sm mut" style={{ margin: '6px 0 12px' }}>{nomeTipos(c.tipos)}<br />{c.razao_social}, CNPJ {c.cnpj}<br />{c.bairro}, {c.cidade}<br />Responsável técnico: {c.rt_nome} ({c.rt_crmv})<br />{c.email}, {c.telefone}{c.justificativa && <><br />Observação: {c.justificativa}</>}</p>
       {acao ? <div className="row"><input aria-label="Justificativa" placeholder="Justificativa…" value={just} onChange={e => setJust(e.target.value)} style={{ flex: 1 }} /><button className="pri" disabled={ocupado} onClick={() => mudar(acao)}>Confirmar</button><button onClick={() => setAcao(null)}>Voltar</button></div>
         : <div className="row">
           {c.status !== 'VERIFIED' && <button className="pri" disabled={ocupado} onClick={() => mudar('VERIFIED')}>Aprovar</button>}

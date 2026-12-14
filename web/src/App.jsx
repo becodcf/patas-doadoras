@@ -11,6 +11,7 @@ import Tutor from './pages/Tutor.jsx';
 import Convite from './pages/Convite.jsx';
 import Clinica from './pages/Clinica.jsx';
 import Admin from './pages/Admin.jsx';
+import Senha from './pages/Senha.jsx';
 
 const Logo = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5C12 1.5 3.5 10.8 3.5 15.6a8.5 8.5 0 0017 0C20.5 10.8 12 1.5 12 1.5z" fill="#fff" /><g fill="#a50f29"><ellipse cx="12" cy="17.6" rx="3.1" ry="2.5" /><circle cx="8.6" cy="13.6" r="1.25" /><circle cx="11" cy="11.9" r="1.25" /><circle cx="13.6" cy="11.9" r="1.25" /><circle cx="15.8" cy="13.8" r="1.25" /></g></svg>
@@ -72,6 +73,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/entrar" element={<Main><Entrar /></Main>} />
+        <Route path="/senha" element={<Main><Senha /></Main>} />
         <Route path="/cadastro" element={<Main><Cadastro /></Main>} />
         <Route path="/c/:token" element={<Main><Convite /></Main>} />
         <Route path="/tutor" element={<Main><Protegido papel="tutor"><Tutor /></Protegido></Main>} />
