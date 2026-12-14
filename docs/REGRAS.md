@@ -11,6 +11,8 @@
 Idade 1 a <8 anos; cão ≥ 25 kg e dócil; gato ≥ 4 kg, sem acesso à rua, sem FIV/FeLV conhecido (teste é feito na clínica);
 sem transfusão prévia; vacina e vermifugação em dia; hematócrito mínimo na triagem (cão 40%, gato 30%).
 
+Peso mínimo do cão varia entre as fontes: Palou (Alemanha) 20 kg, Pet Blood Bank (Reino Unido) mais de 25 kg, Pet Care Hemovet 27 kg, LACVet/UFRGS mais de 28 kg. O site usa 25 kg.
+
 ## Casos de uso
 - **UC01** Tutor cadastra pet (avaliação em tempo real, consentimento LGPD).
 - **UC02** Pausar/reativar. Pet reservado não pode pausar.

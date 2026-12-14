@@ -54,6 +54,21 @@ const ETAPAS = [
   ['Seu pet descansa', 'Depois de doar, são 90 dias fora da reserva. Ele volta sozinho quando o prazo termina.'],
 ];
 
+// Cada link foi lido e confere com a descrição ao lado (dezembro de 2026).
+const REFERENCIAS = [
+  ['No Brasil', [
+    ['LACVet, da UFRGS', 'https://www.ufrgs.br/prorext/?p=35661', 'critérios para cães, em Porto Alegre'],
+    ['Projeto Pet Doador, da Vetex', 'https://vetex.vet.br/projeto-pet-doador/', 'intervalo de três meses e até quatro doações por ano'],
+    ['Entrevista com o Pet Care Hemovet', 'https://www.em.com.br/saude/2024/11/6997048-caes-e-gatos-podem-ser-doadores-de-sangue.html', 'critérios para cães, gatos e fêmeas, no jornal Estado de Minas'],
+  ]],
+  ['No mundo', [
+    ['Palou, na Alemanha', 'https://palou.app/blood-donation', 'critérios para cães e gatos, e busca de doadores por perto'],
+    ['Pet Blood Bank, no Reino Unido', 'https://www.petbloodbankuk.org/pet-owners/dog-blood-donation/dog-owner-faqs/', 'banco de sangue com doadores voluntários'],
+    ['Universidade Konkuk, na Coreia do Sul', 'https://www.frontiersin.org/articles/10.3389/fvets.2024.1402459/full', 'estudo sobre doação de sangue canino'],
+    ['Campanha coreana I’m Dognor', 'https://www.koreaherald.com/article/10846963', 'reportagem sobre a rede de doadores voluntários'],
+  ]],
+];
+
 export default function Landing() {
   const { perfil } = useAuth();
   const destino = perfil ? casa(perfil.papel) : '/entrar?novo=tutor';
@@ -124,7 +139,13 @@ export default function Landing() {
       <footer className="rodape">
         <div className="wrap">
           <p><b>Patas Doadoras</b> é um projeto acadêmico e não substitui a avaliação de um médico-veterinário, que sempre confirma se o pet pode doar.</p>
-          <p>Os critérios seguem referências públicas: <a href="https://vetex.vet.br/projeto-pet-doador/" target="_blank" rel="noopener noreferrer">Vetex</a>, <a href="https://www.ufrgs.br/prorext/?p=35661" target="_blank" rel="noopener noreferrer">LACVet/UFRGS</a> e <a href="https://www.em.com.br/saude/2024/11/6997048-caes-e-gatos-podem-ser-doadores-de-sangue.html" target="_blank" rel="noopener noreferrer">Estado de Minas</a>.</p>
+          <details>
+            <summary>Referências</summary>
+            <p>Os critérios de doação mudam um pouco de um lugar para outro. A clínica sempre dá a palavra final.</p>
+            <div className="refs">{REFERENCIAS.map(([grupo, itens]) => (
+              <div key={grupo}><h3>{grupo}</h3><ul>{itens.map(([nome, url, oque]) => <li key={url}><a href={url} target="_blank" rel="noopener noreferrer">{nome}</a>: {oque}</li>)}</ul></div>))}
+            </div>
+          </details>
         </div>
       </footer>
     </main>

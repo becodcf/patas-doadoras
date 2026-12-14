@@ -185,3 +185,4 @@ footer.rodape a{color:#fff}footer.rodape p{max-width:88ch;margin:0 0 10px}
   .stack td{display:flex;justify-content:space-between;gap:16px;border:0;padding:4px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.stack td.n{white-space:normal}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.refs{display:grid;gap:8px 48px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.refs h3{font-size:16px;margin:12px 0 8px}.refs ul{margin:0;padding-left:20px}.refs li{margin-bottom:8px}.rodape summary{cursor:pointer;font-weight:500;padding:8px 0}
